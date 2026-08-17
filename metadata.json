@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix: شيت العيادة الذكي",
+  "description": "نظام إدارة العيادة الطبية الذكي الشامل والمتكامل مع قاعدة بيانات PostgreSQL ومركز إعدادات موحد",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

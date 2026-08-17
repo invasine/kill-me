@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: clinic_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: clinic
+      POSTGRES_USER: clinic
+      POSTGRES_PASSWORD: clinic_change_me
+    volumes:
+      - clinic_postgres_data:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic -d clinic"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clinic_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      SQL_HOST: db
+      SQL_PORT: 5432
+      SQL_USER: clinic
+      SQL_PASSWORD: clinic_change_me
+      SQL_DB_NAME: clinic
+      SQL_ADMIN_USER: clinic
+      SQL_ADMIN_PASSWORD: clinic_change_me
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    ports:
+      - "3000:3000"
+
+volumes:
+  clinic_postgres_data:
+    name: clinic_postgres_data
